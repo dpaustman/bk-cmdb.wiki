@@ -21,4 +21,4 @@ spawn /usr/bin/ssh-copy-id -i /root/.ssh/id_rsa.pub root@$ip
 }
 expect eof"
 done
-                                                                                                                                                                     
+     https://blog.csdn.net/dufufd/article/details/53508367                                                                                                                                                                
