@@ -1,12 +1,24 @@
-Welcome to the bk-cmdb wiki!
-bms-luban-hbase-0010  192.168.0.234      114.115.164.171              
-bms-luban-hbase-0009  192.168.0.78        114.115.164.245              
-bms-luban-hbase-0008  192.168.0.245      114.115.164.175              
-bms-luban-hbase-0007  192.168.0.109      114.115.133.185              
-bms-luban-hbase-0006  192.168.0.213      114.115.132.91 
-bms-luban-hbase-0005  192.168.0.45        114.115.133.253              
-bms-luban-hbase-0004  192.168.0.116      114.115.132.1   
-bms-luban-hbase-0003  192.168.0.68        114.115.133.199              
-bms-luban-hbase-0002  192.168.0.165      114.115.132.117              
-bms-luban-hbase-0001  192.168.0.143      114.115.145.53 
+#!/bin/bash
+str=("b" "c" "d" "e" "f" "g" "h" "i")
+for  letter in ${str[@]}
+do
+   echo $letter
+
+   parted /dev/sd${letter} mklabel gpt
+   parted /dev/sd${letter} print
+   echo "Ignore" | parted /dev/sd${letter} "mkpart primary ext4 0 -1"
+   #echo "Ignore" | parted /dev/sdd "mkpart logic ext4 0 -1"
+   mkfs.ext4 /dev/"sd${letter}"1
+done
+mkdir -p /mnt/{disk1,disk2,disk3,disk4,disk5,disk6,disk7,disk8}
+echo "/dev/sdb1 /mnt/disk1   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdc1 /mnt/disk2   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdd1 /mnt/disk3   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sde1 /mnt/disk4   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdf1 /mnt/disk5   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdg1 /mnt/disk6   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdh1 /mnt/disk7   ext4  defaults  0 0" >>/etc/fstab
+echo "/dev/sdi1 /mnt/disk8   ext4  defaults  0 0" >>/etc/fstab
+mount -a
+
                                                                                                                                                              
