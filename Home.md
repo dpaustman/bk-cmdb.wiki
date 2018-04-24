@@ -20,5 +20,6 @@ echo "/dev/sdg1 /mnt/disk6   ext4  defaults  0 0" >>/etc/fstab
 echo "/dev/sdh1 /mnt/disk7   ext4  defaults  0 0" >>/etc/fstab
 echo "/dev/sdi1 /mnt/disk8   ext4  defaults  0 0" >>/etc/fstab
 mount -a
+https://blog.csdn.net/qq_27078095/article/details/56865443
 
                                                                                                                                                              
